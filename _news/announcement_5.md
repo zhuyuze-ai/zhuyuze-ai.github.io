@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-🎉 Our paper "M3D-VLA: A Memory-Augmented 3D Vision-Language-Action Model for History-Aware Manipulation" has been **accepted by AAAI 2027**!
+🎉 One paper has been **accepted by AAAI 2027**!
