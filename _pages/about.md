@@ -74,7 +74,7 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
-I am a fourth-year undergraduate student at the School of Artificial Intelligence, University of Chinese Academy of Sciences (UCAS). I am currently a visiting student at UC Berkeley, working at [Berkeley AI Research (BAIR)](https://bair.berkeley.edu/), advised by [Trevor Darrell](https://people.eecs.berkeley.edu/~trevor/) and [Roei Herzig](https://roeiherz.github.io/).
+I am a fourth-year undergraduate student at the School of Artificial Intelligence, University of Chinese Academy of Sciences (UCAS). I am currently a visiting student at UC Berkeley, working at [Berkeley AI Research (BAIR)](https://bair.berkeley.edu/), advised by [Trevor Darrell](https://people.eecs.berkeley.edu/~trevor/) and [Roei Herzig](https://roeiherz.github.io/). Previously, I worked under the guidance of [Yan Huang](https://scholar.google.com/citations?user=6nUJrQ0AAAAJ&hl=en) and [Liang Wang](https://scholar.google.com/citations?user=8kzzUboAAAAJ&hl=en).
 
 My long-term goal is to develop robots with **physical and action intuition**, enabling fast and precise manipulation. I am interested in learning **spatially grounded representations** of 3D structure, physical dynamics, and action, and integrating intuitive execution with high-level reasoning and planning to enable generalization across tasks and environments. I am currently **seeking a PhD position starting in Fall 2027**, and am happy to discuss potential research fit and collaboration opportunities.
 
