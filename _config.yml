@@ -9,12 +9,12 @@ last_name: Zhu
 contact_note: >
   Welcome to contact me via Email!
 description: >- # ">-" folds the lines below into one and drops the trailing newline
-  Yuze Zhu is a fourth-year undergraduate student at the School of Artificial Intelligence, UCAS, and a visiting student at UC Berkeley, working at Berkeley AI Research (BAIR) with Trevor Darrell and Roei Herzig. Research interests: robot learning, world-action models, vision-language-action models, and spatially grounded representations for manipulation. Seeking a PhD position starting in Fall 2027.
+  Yuze Zhu is a fourth-year undergraduate student at the School of Artificial Intelligence, UCAS, and a visiting student at UC Berkeley, working at Berkeley AI Research (BAIR) with Trevor Darrell and Roei Herzig. Research: how robots represent the physical world and their own actions, spanning test-time world-model adaptation, memory-augmented vision-language-action policies, and mechanistic analysis of world-action models. Seeking a PhD position starting in Fall 2027.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
   Photos from <a href="https://unsplash.com" target="_blank">Unsplash</a>.
-keywords: Yuze Zhu, embodied AI, robot learning, robotic manipulation, world-action models, vision-language-action models, spatial intelligence, vision-language navigation, Berkeley AI Research, UCAS # add your own keywords or leave empty
+keywords: Yuze Zhu, robot learning, embodied AI, robotic manipulation, physical representations, physical intuition, world-action models, vision-language-action models, world models, mechanistic analysis, vision-language navigation, Berkeley AI Research, UCAS # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: favicon.png # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 
