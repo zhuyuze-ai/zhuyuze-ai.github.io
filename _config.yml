@@ -8,13 +8,13 @@ middle_name:
 last_name: Zhu
 contact_note: >
   Welcome to contact me via Email!
-description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Yuze Zhu is a fourth-year undergraduate student at the School of Artificial Intelligence, UCAS, currently a visiting student in Computer Science at UC Berkeley. His research interests include Embodied AI and Vision-Language Navigation.
+description: >- # ">-" folds the lines below into one and drops the trailing newline
+  Yuze Zhu is a fourth-year undergraduate student at the School of Artificial Intelligence, UCAS, and a visiting student at UC Berkeley, working at Berkeley AI Research (BAIR) with Trevor Darrell and Roei Herzig. Research interests: robot learning, world-action models, vision-language-action models, and spatially grounded representations for manipulation. Seeking a PhD position starting in Fall 2027.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
   Photos from <a href="https://unsplash.com" target="_blank">Unsplash</a>.
-keywords: embodied-ai, VLN # add your own keywords or leave empty
+keywords: Yuze Zhu, embodied AI, robot learning, robotic manipulation, world-action models, vision-language-action models, spatial intelligence, vision-language navigation, Berkeley AI Research, UCAS # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: favicon.png # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 
@@ -69,7 +69,7 @@ max_width: 930px
 # Display links to the page with a preview object on social media.
 # see https://schema.org/docs/faq.html for more information
 serve_og_meta: false # Include Open Graph meta tags in the HTML head
-serve_schema_org: false # Include Schema.org in the HTML head
+serve_schema_org: true # Include Schema.org in the HTML head
 og_image: # The site-wide (default for all links) Open Graph preview image
 
 # -----------------------------------------------------------------------------

@@ -1,0 +1,50 @@
+---
+permalink: /llms.txt
+sitemap: false
+---
+# Yuze Zhu (朱昱泽)
+
+> Fourth-year undergraduate student at the School of Artificial Intelligence, University of Chinese Academy of Sciences (UCAS), and visiting student at UC Berkeley, working at Berkeley AI Research (BAIR) with Trevor Darrell and Roei Herzig. Research area: robot learning, with a focus on world-action models, vision-language-action models, and spatially grounded representations for manipulation. Seeking a PhD position starting in Fall 2027.
+
+This is a plain-text summary of {{ site.url }} for readers and tools that prefer text to HTML. Everything below is also stated on the site or in the linked papers.
+
+## Research interests
+
+Long-term goal: robots with physical and action intuition, enabling fast and precise manipulation. Current focus: learning spatially grounded representations of 3D structure, physical dynamics, and action, and integrating intuitive execution with high-level reasoning and planning so that policies generalize across tasks and environments.
+
+## Publications
+
+- Targeted Adaptation of World-Action Models via Interaction and Motion Heads (HeadLight). Yuze Zhu, Jacky Li, Yusen Luo, Ken Jiankun Zheng, Chancharik Mitra, Trevor Darrell, Roei Herzig. arXiv:2611.33963, 2026. Role: first author; led the project. Identifies two families of attention heads in pre-trained world-action models, Next-Interaction Heads and Motion Heads, and fine-tunes only those heads. Updating 1.1% of the parameters, it reaches 62.28% success on RoboTwin tasks unseen during fine-tuning, compared with 57.89% for full fine-tuning and 58.66% for LoRA. Paper: https://arxiv.org/abs/2611.33963 Project page: https://headlight-wam.github.io/ Code: https://github.com/sunrise-yuze/HeadLight
+- BridgeVLA++: A Data-Efficient, Generalizable, and Memory-Augmented Vision-Language-Action Framework for 3D Manipulation. Peiyan Li*, Yuze Zhu*, Yixiang Chen, Qisen Ma, Yuan Xu, Jiabing Yang, He Guan, Yan Huang, Hongtao Wu, Xiao Ma, Tao Kong, Liang Wang, Tieniu Tan (* equal contribution). arXiv:2608.05042, 2026; submitted to IEEE TPAMI. Role: co-first author; led the simulation and real-robot evaluation. Paper: https://arxiv.org/abs/2608.05042 Project page: https://bridgevla-plus.github.io/ Code: https://github.com/BridgeVLA/BridgeVLA
+- M3D-VLA: A Memory-Augmented 3D Vision-Language-Action Model for History-Aware Manipulation. Yide Guan, Yuze Zhu, Peiyan Li, Jing Liu, Nianfeng Liu, Yan Huang. AAAI 2027. Role: second author.
+- SC²-WM: A Self-Correcting World Model with Closed-Loop Feedback for Vision-and-Language Navigation in Continuous Environments. Xuan Yao, Yuze Zhu, Junyu Gao, Zongmeng Wang, Changsheng Xu. ICML 2026. Role: second author; led the experimental implementation and the evaluation on R2R-CE and RxR-CE. Paper: https://arxiv.org/abs/2608.07548 Code: https://github.com/sunrise-yuze/SC2_WM
+
+## Talks
+
+- Invited talk, "Spatial Intelligence for Robot Learning". Saturday Robotics Reading Club #42, December 19, 2026. Presented BridgeVLA++ and HeadLight. The session's other speaker was Haoquan Fang (University of Washington / Ai2), on SAM2Act and MolmoAct2. Organizer's write-up: https://x.com/junfanzhu98/status/2134549287623430574
+
+## Experience
+
+- Aug 2026 to present: Visiting Undergraduate Researcher, Berkeley AI Research (BAIR), UC Berkeley, Berkeley, California. Advised by Trevor Darrell and Roei Herzig.
+- Mar 2026 to Aug 2026: Research Intern, FiveAges (embodied AI startup) and CASIA, Beijing. Advised by Yan Huang and Liang Wang.
+- Jul 2025 to Jan 2026: Research Intern, State Key Laboratory of Multimodal AI Systems, CASIA, Beijing. Advised by Junyu Gao and Changsheng Xu.
+
+## Education
+
+- Visiting Student, Computer Science, University of California, Berkeley. Aug 2026 to present.
+- Undergraduate, School of Artificial Intelligence, University of Chinese Academy of Sciences (UCAS). Sep 2023 to Jul 2027 (expected).
+
+## News
+{% assign news = site.news | reverse %}
+{%- for item in news %}
+- {{ item.date | date: '%Y-%m-%d' }}: {{ item.content | strip_html | strip_newlines | strip }}
+{%- endfor %}
+
+## Links
+
+- Homepage: {{ site.url }}/
+- Publications: {{ site.url }}/publications/
+- CV (PDF): {{ site.url }}/assets/pdf/Yuze_Zhu_CV.pdf
+- Google Scholar: https://scholar.google.com/citations?user=xCZdP8wAAAAJ
+- GitHub: https://github.com/sunrise-yuze
+- Email: yuzezhu141@gmail.com
