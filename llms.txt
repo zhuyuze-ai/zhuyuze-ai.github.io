@@ -35,8 +35,8 @@ Long-term goal: robots with physical and action intuition, enabling fast and pre
 - Undergraduate, School of Artificial Intelligence, University of Chinese Academy of Sciences (UCAS). Sep 2023 to Jul 2027 (expected).
 
 ## News
-{% assign news = site.news | reverse %}
-{%- for item in news %}
+{% assign news = site.news | reverse -%}
+{% for item in news %}
 - {{ item.date | date: '%Y-%m-%d' }}: {{ item.content | strip_html | strip_newlines | strip }}
 {%- endfor %}
 
