@@ -2,3 +2,7 @@ User-agent: *
 Disallow:
 
 Sitemap: https://zhuyuze-ai.github.io/sitemap.xml
+
+# Plain-text version of this site (research summary, contribution to each
+# paper, PhD research questions), for text-based readers and tools:
+# https://zhuyuze-ai.github.io/llms.txt
