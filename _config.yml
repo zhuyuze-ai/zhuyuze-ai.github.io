@@ -9,12 +9,12 @@ last_name: Zhu
 contact_note: >
   Welcome to contact me via Email!
 description: >- # ">-" folds the lines below into one and drops the trailing newline
-  Yuze Zhu is a fourth-year undergraduate student at the School of Artificial Intelligence, UCAS, and a visiting student at UC Berkeley, working at Berkeley AI Research (BAIR) with Trevor Darrell and Roei Herzig. Research: how robots represent the physical world and their own actions, spanning test-time world-model adaptation, memory-augmented vision-language-action policies, and mechanistic analysis of world-action models. Seeking a PhD position starting in Fall 2027.
+  Yuze Zhu (朱昱泽): Fall 2027 PhD applicant in robot learning. Researcher at Berkeley AI Research (BAIR) with Trevor Darrell and Roei Herzig, first author of HeadLight; papers at ICML 2026 and AAAI 2027; co-first author of BridgeVLA++, state of the art on five manipulation benchmarks. Studies how robots represent the physical world and their own actions, through test-time world-model adaptation, memory-augmented vision-language-action policies, and mechanistic analysis of world-action models. Fourth-year undergraduate at the School of Artificial Intelligence, UCAS.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
   Photos from <a href="https://unsplash.com" target="_blank">Unsplash</a>.
-keywords: Yuze Zhu, robot learning, embodied AI, robotic manipulation, physical representations, physical intuition, world-action models, vision-language-action models, world models, mechanistic analysis, vision-language navigation, Berkeley AI Research, UCAS # add your own keywords or leave empty
+keywords: Yuze Zhu, 朱昱泽, PhD applicant Fall 2027, robot learning, embodied AI, robotic manipulation, physical representations, physical intuition, spatial intelligence, world-action models, vision-language-action models, world models, mechanistic interpretability, HeadLight, BridgeVLA++, SC2-WM, vision-language navigation, Berkeley AI Research, BAIR, UCAS # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: favicon.png # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 
@@ -68,9 +68,9 @@ max_width: 930px
 # -----------------------------------------------------------------------------
 # Display links to the page with a preview object on social media.
 # see https://schema.org/docs/faq.html for more information
-serve_og_meta: false # Include Open Graph meta tags in the HTML head
+serve_og_meta: true # Include Open Graph meta tags in the HTML head
 serve_schema_org: true # Include Schema.org in the HTML head
-og_image: # The site-wide (default for all links) Open Graph preview image
+og_image: https://zhuyuze-ai.github.io/assets/img/portraits/beijing.jpg # The site-wide (default for all links) Open Graph preview image
 
 # -----------------------------------------------------------------------------
 # Analytics and search engine verification
@@ -128,17 +128,7 @@ giscus:
 # If you have blog posts published on medium.com or other external sources,
 # you can display them in your blog by adding a link to the RSS feed.
 # Optional: Set default categories and tags for posts from each source.
-external_sources:
-  - name: medium.com
-    rss_url: https://medium.com/@al-folio/feed
-    categories: [external-posts]
-    tags: [medium]
-  - name: Google Blog
-    posts:
-      - url: https://blog.google/technology/ai/google-gemini-update-flash-ai-assistant-io-2024/
-        published_date: 2024-05-14
-    categories: [external-posts]
-    tags: [google]
+external_sources: # none; the theme's sample sources (al-folio's Medium feed, a Google Blog post) were removed
 
 # -----------------------------------------------------------------------------
 # Newsletter
@@ -334,9 +324,11 @@ filtered_bibtex_keywords:
     pmid,
     poster,
     preview,
+    preview_alt,
     selected,
     slides,
     supp,
+    tldr,
     video,
     website,
   ]
@@ -347,6 +339,10 @@ more_authors_animation_delay: 10 # more authors are revealed on click using anim
 
 # Enables publication thumbnails. If disabled, none of the publications will display thumbnails, even if specified in the bib entry.
 enable_publication_thumbnails: true
+
+# Adds a collapsed "TL;DR" button under each publication that has a `tldr` field in papers.bib.
+# Off by default: turning it on adds one small button per paper on the home and publications pages.
+enable_publication_tldr: false
 
 # -----------------------------------------------------------------------------
 # Jekyll Link Attributes

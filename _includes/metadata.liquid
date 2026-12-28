@@ -43,6 +43,13 @@
 {% if page.keywords or site.keywords %}
   <meta name="keywords" content="{% if page.keywords %}{{ page.keywords }}{% else %}{{ site.keywords }}{% endif %}">
 {% endif %}
+<!-- Plain-text version of the site for text-based readers and tools -->
+<link
+  rel="alternate"
+  type="text/markdown"
+  href="{{ '/llms.txt' | relative_url }}"
+  title="Plain-text version of this site: research summary, contribution to each paper, PhD research questions (llms.txt)"
+>
 
 {% assign is_blog_post = false %}
 {% if page.url != '/blog/index.html' and page.url contains '/blog/' %}
@@ -55,7 +62,7 @@
   <!-- OpenGraph -->
   <meta property="og:site_name" content="{{ title }}">
   <meta property="og:type" content="{% if is_blog_post %}article{% else %}website{% endif %}">
-  <meta property="og:title" content="{% if page.title %}{{ title }} | {{ page.title }}{% else %}{{ title }}{% endif %}">
+  <meta property="og:title" content="{% if page.title and page.url != '/' %}{{ title }} | {{ page.title }}{% else %}{{ title }}{% endif %}">
   <meta property="og:url" content="{{ page.url | prepend: site.baseurl | prepend: site.url | remove_first: 'index.html' }}">
   <meta property="og:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
   {% if page.og_image or site.og_image %}
@@ -65,7 +72,7 @@
 
   <!-- Twitter card -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="{% if page.title %}{{ page.title }}{% else %}{{ title }}{% endif %}">
+  <meta name="twitter:title" content="{% if page.title and page.url != '/' %}{{ page.title }}{% else %}{{ title }}{% endif %}">
   <meta name="twitter:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
   {% if page.og_image or site.og_image %}
     <meta name="twitter:image" content="{% if page.og_image %}{{ page.og_image }}{% else %}{{ site.og_image }}{% endif %}">
@@ -229,23 +236,28 @@
   {% comment %} jsonify escapes quotes and newlines, so any description or title stays valid JSON {% endcomment %}
   {% capture schema_description %}{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}{% endcapture %}
   {% capture schema_headline %}{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}{% endcapture %}
-  <script type="application/ld+json">
-    {
-        "author":
-        {
-            "@type": "Person",
-            "name": {{ author_name | strip | jsonify }},
-            "url": {{ site.url | append: site.baseurl | jsonify }}
-        },
-        "url": "{{ page.url | prepend: site.baseurl | prepend: site.url }}",
-        "@type": "{% if is_blog_post %}BlogPosting{% else %}WebSite{% endif %}",
-        "description": {{ schema_description | strip | jsonify }},
-        "headline": {{ schema_headline | strip | jsonify }},
-        {% if sameaslinks != blank %}
-        "sameAs": {{ sameaslinks | jsonify }},
-        {% endif %}
-        "name": {{ author_name | strip | jsonify }},
-        "@context": "https://schema.org"
-    }
-  </script>
+  {% comment %} The home page carries the full profile (person and papers); every other page keeps the generic object. {% endcomment %}
+  {% if page.url == '/' %}
+    {% include schema_profile.liquid same_as=sameaslinks %}
+  {% else %}
+    <script type="application/ld+json">
+      {
+          "author":
+          {
+              "@type": "Person",
+              "name": {{ author_name | strip | jsonify }},
+              "url": {{ site.url | append: site.baseurl | jsonify }}
+          },
+          "url": "{{ page.url | prepend: site.baseurl | prepend: site.url }}",
+          "@type": "{% if is_blog_post %}BlogPosting{% else %}WebSite{% endif %}",
+          "description": {{ schema_description | strip | jsonify }},
+          "headline": {{ schema_headline | strip | jsonify }},
+          {% if sameaslinks != blank %}
+          "sameAs": {{ sameaslinks | jsonify }},
+          {% endif %}
+          "name": {{ author_name | strip | jsonify }},
+          "@context": "https://schema.org"
+      }
+    </script>
+  {% endif %}
 {% endif %}

@@ -5,3 +5,7 @@ User-agent: *
 Disallow:
 
 Sitemap: {{ site.baseurl | prepend: site.url }}/sitemap.xml
+
+# Plain-text version of this site (research summary, contribution to each
+# paper, PhD research questions), for text-based readers and tools:
+# {{ site.baseurl | prepend: site.url }}/llms.txt

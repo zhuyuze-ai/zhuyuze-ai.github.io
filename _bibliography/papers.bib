@@ -11,6 +11,8 @@
   website  = {https://headlight-wam.github.io/},
   code     = {https://github.com/sunrise-yuze/HeadLight},
   selected = {true},
+  preview_alt = {HeadLight overview figure. Manipulation needs to know where to interact next and how the robot and objects move. Inside a World-Action Model, Next-Interaction Heads localize the upcoming grasp and release targets and Motion Heads follow movement across frames. Ablating either family breaks the task, and HeadLight fine-tunes only these heads.},
+  tldr     = {We find two functionally specialized families of attention heads in World-Action Models: Next-Interaction Heads localize the upcoming grasp and release targets, and Motion Heads track movement across frames. Manipulation depends on them causally: zeroing the 48 Motion Heads, out of 720 video attention heads, drops task success from 57.89 to 0.94 percent. HeadLight fine-tunes only these two families, 1.1 percent of the parameters, and outperforms full fine-tuning and LoRA on two WAM architectures and on a real Franka arm. I led the project as first author, at Berkeley AI Research with Trevor Darrell and Roei Herzig.},
   preview  = {headlight.png}
 }
 
@@ -25,6 +27,8 @@
   website    = {https://bridgevla-plus.github.io/},
   code       = {https://github.com/BridgeVLA/BridgeVLA},
   selected   = {true},
+  preview_alt = {BridgeVLA++ project page header. A data-efficient, generalizable and memory-augmented vision-language-action framework for 3D manipulation, by Peiyan Li and Yuze Zhu (equal contribution) with co-authors from the Institute of Automation of the Chinese Academy of Sciences, UCAS, ByteDance Seed, FiveAges and Nanjing University.},
+  tldr       = {BridgeVLA++ gives a 3D vision-language-action model a unified spatio-temporal memory: temporal memory tracks task progress, and spatial memory recovers geometry hidden by occlusion. It reaches the state of the art on five simulation benchmarks (RLBench, COLOSSEUM, GemBench, RMBench, MemoryBench), with 96.0 percent on RMBench against a previous best of 83.0, and 93.3 percent on memory-dependent real-robot tasks. As co-first author I co-led the project, designed and implemented the memory architecture, and ran all BridgeVLA++ experiments, in simulation and on real robots.},
   preview    = {bridgevla_plus.png}
 }
 
@@ -35,6 +39,8 @@
   journal  = {AAAI},
   year     = {2027},
   selected = {true},
+  preview_alt = {M3D-VLA architecture diagram. A recurrent memory and an operation memory of past actions are combined with the current and initial views through shared view projections, spatio-temporal integration and action grounding.},
+  tldr     = {A 3D vision-language-action model that keeps the memory of past operations in the same 3D space as the scene, for history-aware manipulation. I contributed to the design of the memory architecture and to the real-robot validation.},
   preview  = {M3D_VLA.png}
 }
 
@@ -47,5 +53,7 @@
   arxiv    = {2608.07548},
   code     = {https://github.com/sunrise-yuze/SC2_WM},
   selected = {true},
+  preview_alt = {SC2-WM method diagram. A self-correcting world model for vision-and-language navigation, with feedback-guided plan refinement from world-model foresight and conditional world-aware adaptation that updates the world model at test time.},
+  tldr     = {A world model for vision-and-language navigation that corrects itself during deployment. The real observation received right after each action serves as a self-supervision signal that keeps updating the world model, which reduces rollout drift in unseen environments. I proposed this core idea, designed the online adaptation mechanism, and ran the majority of the experiments.},
   preview  = {SC2WM.png}
 }

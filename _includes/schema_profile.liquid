@@ -1,0 +1,172 @@
+{% comment %}
+  Schema.org profile for the home page: a ProfilePage whose main entity is the
+  site owner, plus one ScholarlyArticle per paper. Rendered by metadata.liquid,
+  which passes the sameAs links it builds from _data/socials.yml.
+
+  Keep the facts in step with llms.txt and _bibliography/papers.bib.
+{% endcomment %}
+{% assign site_root = site.url | append: site.baseurl %}
+{% assign person_id = site_root | append: '/#person' %}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfilePage",
+        "@id": {{ site_root | append: '/#profile' | jsonify }},
+        "url": {{ site_root | append: '/' | jsonify }},
+        "name": {{ site.title | jsonify }},
+        "description": {{ site.description | strip | jsonify }},
+        "inLanguage": "en",
+        "mainEntity": { "@id": {{ person_id | jsonify }} },
+        "hasPart": {
+          "@type": "DigitalDocument",
+          "name": "Plain-text version of this site: research summary, contribution to each paper, PhD research questions (llms.txt)",
+          "url": {{ site_root | append: '/llms.txt' | jsonify }},
+          "encodingFormat": "text/markdown"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": {{ person_id | jsonify }},
+        "name": "Yuze Zhu",
+        "alternateName": "朱昱泽",
+        "url": {{ site_root | append: '/' | jsonify }},
+        "image": {{ site.og_image | jsonify }},
+        "jobTitle": "Undergraduate researcher in robot learning",
+        "description": "Robot learning researcher at Berkeley AI Research (BAIR), advised by Trevor Darrell and Roei Herzig, and fourth-year undergraduate at the University of Chinese Academy of Sciences (UCAS). Studies how robots represent the physical world and their own actions, through both architectural design and analysis of what models compute internally. Four papers in the 18 months since starting research in July 2025: first author of HeadLight, co-first author of BridgeVLA++ (under review at IEEE TPAMI), and papers at ICML 2026 and AAAI 2027. Applying for PhD programs that start in Fall 2027.",
+        "affiliation": [
+          {
+            "@type": "Organization",
+            "name": "Berkeley AI Research (BAIR), UC Berkeley",
+            "url": "https://bair.berkeley.edu/"
+          },
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "School of Artificial Intelligence, University of Chinese Academy of Sciences (UCAS)",
+            "url": "https://ai.ucas.ac.cn/"
+          }
+        ],
+        "alumniOf": {
+          "@type": "HighSchool",
+          "name": "Hangzhou No.2 High School, Binjiang Campus",
+          "alternateName": "浙江省杭州第二中学滨江校区",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Hangzhou",
+            "addressRegion": "Zhejiang",
+            "addressCountry": "CN"
+          }
+        },
+        "seeks": {
+          "@type": "Demand",
+          "name": "PhD position starting in Fall 2027",
+          "description": "PhD position in robot learning: physical representations for manipulation, world-action and vision-language-action models, mechanistic analysis of robot policies."
+        },
+        "knowsAbout": [
+          "Robot learning",
+          "Robotic manipulation",
+          "Embodied AI",
+          "Physical representations",
+          "World-action models",
+          "Vision-language-action models",
+          "World models",
+          "3D manipulation",
+          "Mechanistic interpretability",
+          "Parameter-efficient adaptation",
+          "Test-time adaptation",
+          "Vision-language navigation"
+        ],
+        "award": [
+          "UCAS Scholarship, University of Chinese Academy of Sciences (2023–24, 2024–25, 2025–26)",
+          "Outstanding Student, University of Chinese Academy of Sciences (2023–24, 2024–25, 2025–26)"
+        ],
+        {% if include.same_as != blank %}
+        "sameAs": {{ include.same_as | jsonify }},
+        {% endif %}
+        "subjectOf": {
+          "@type": "DigitalDocument",
+          "name": "Curriculum vitae (PDF)",
+          "url": {{ site_root | append: '/assets/pdf/Yuze_Zhu_CV.pdf' | jsonify }}
+        }
+      },
+      {
+        "@type": "ScholarlyArticle",
+        "headline": "Targeted Adaptation of World-Action Models via Interaction and Motion Heads",
+        "alternativeHeadline": "HeadLight",
+        "author": [
+          { "@id": {{ person_id | jsonify }} },
+          { "@type": "Person", "name": "Jacky Li" },
+          { "@type": "Person", "name": "Yusen Luo" },
+          { "@type": "Person", "name": "Ken Jiankun Zheng" },
+          { "@type": "Person", "name": "Chancharik Mitra" },
+          { "@type": "Person", "name": "Trevor Darrell" },
+          { "@type": "Person", "name": "Roei Herzig" }
+        ],
+        "datePublished": "2026-11",
+        "creativeWorkStatus": "arXiv preprint, under review",
+        "url": "https://arxiv.org/abs/2611.33963",
+        "sameAs": ["https://headlight-wam.github.io/", "https://github.com/sunrise-yuze/HeadLight"],
+        "description": "Identifies two functionally specialized families of attention heads in world-action models, Next-Interaction Heads and Motion Heads, and shows that manipulation depends on them causally: zeroing 48 of the 720 video attention heads drops task success from 57.89% to 0.94%. Fine-tuning only the two families, 1.1% of the parameters, outperforms full fine-tuning and LoRA on two model architectures and on a real Franka arm, where success on unseen tasks rises from 48.75% under full fine-tuning to 68.75%. Yuze Zhu is first author and project lead; the work was done at Berkeley AI Research with Trevor Darrell and Roei Herzig."
+      },
+      {
+        "@type": "ScholarlyArticle",
+        "headline": "BridgeVLA++: A Data-Efficient, Generalizable, and Memory-Augmented Vision-Language-Action Framework for 3D Manipulation",
+        "alternativeHeadline": "BridgeVLA++",
+        "author": [
+          { "@type": "Person", "name": "Peiyan Li" },
+          { "@id": {{ person_id | jsonify }} },
+          { "@type": "Person", "name": "Yixiang Chen" },
+          { "@type": "Person", "name": "Qisen Ma" },
+          { "@type": "Person", "name": "Yuan Xu" },
+          { "@type": "Person", "name": "Jiabing Yang" },
+          { "@type": "Person", "name": "He Guan" },
+          { "@type": "Person", "name": "Yan Huang" },
+          { "@type": "Person", "name": "Hongtao Wu" },
+          { "@type": "Person", "name": "Xiao Ma" },
+          { "@type": "Person", "name": "Tao Kong" },
+          { "@type": "Person", "name": "Liang Wang" },
+          { "@type": "Person", "name": "Tieniu Tan" }
+        ],
+        "datePublished": "2026-08",
+        "creativeWorkStatus": "arXiv preprint, under review at IEEE TPAMI",
+        "url": "https://arxiv.org/abs/2608.05042",
+        "sameAs": ["https://bridgevla-plus.github.io/", "https://github.com/BridgeVLA/BridgeVLA"],
+        "description": "A 3D vision-language-action framework with a unified spatio-temporal memory: temporal memory tracks task progress, and spatial memory recovers geometry hidden by occlusion. State of the art on five simulation benchmarks (RLBench, COLOSSEUM, GemBench, RMBench, MemoryBench), with 96.0% on RMBench where the previous best was 83.0%, and 93.3% on memory-dependent real-robot tasks. Peiyan Li and Yuze Zhu contributed equally. Yuze Zhu co-led the project, designed and implemented the spatio-temporal memory architecture, and ran all BridgeVLA++ experiments, in simulation and on real robots."
+      },
+      {
+        "@type": "ScholarlyArticle",
+        "headline": "SC²-WM: A Self-Correcting World Model with Closed-Loop Feedback for Vision-and-Language Navigation in Continuous Environments",
+        "alternativeHeadline": "SC²-WM",
+        "author": [
+          { "@type": "Person", "name": "Xuan Yao" },
+          { "@id": {{ person_id | jsonify }} },
+          { "@type": "Person", "name": "Junyu Gao" },
+          { "@type": "Person", "name": "Zongmeng Wang" },
+          { "@type": "Person", "name": "Changsheng Xu" }
+        ],
+        "datePublished": "2026",
+        "publication": { "@type": "PublicationEvent", "name": "International Conference on Machine Learning (ICML) 2026" },
+        "url": "https://arxiv.org/abs/2608.07548",
+        "sameAs": ["https://github.com/sunrise-yuze/SC2_WM"],
+        "description": "A self-correcting world model for vision-and-language navigation in continuous environments. The real observation received right after each action serves as a self-supervision signal that keeps updating the world model during deployment, which mitigates rollout drift in unseen environments. Yuze Zhu proposed this core idea, designed the online adaptation mechanism, and ran the majority of the experiments."
+      },
+      {
+        "@type": "ScholarlyArticle",
+        "headline": "M3D-VLA: A Memory-Augmented 3D Vision-Language-Action Model for History-Aware Manipulation",
+        "alternativeHeadline": "M3D-VLA",
+        "author": [
+          { "@type": "Person", "name": "Yide Guan" },
+          { "@id": {{ person_id | jsonify }} },
+          { "@type": "Person", "name": "Peiyan Li" },
+          { "@type": "Person", "name": "Jing Liu" },
+          { "@type": "Person", "name": "Nianfeng Liu" },
+          { "@type": "Person", "name": "Yan Huang" }
+        ],
+        "datePublished": "2027",
+        "publication": { "@type": "PublicationEvent", "name": "AAAI Conference on Artificial Intelligence (AAAI) 2027" },
+        "description": "A 3D vision-language-action model that keeps the memory of past operations in the same 3D space as the scene, for history-aware manipulation. Yuze Zhu contributed to the design of the memory architecture and to the real-robot validation."
+      }
+    ]
+  }
+</script>

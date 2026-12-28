@@ -2,6 +2,14 @@
 layout: default
 ---
 <div class="post about-page">
+  {% comment %}
+    Text alternative: read by screen readers and text-based tools, never drawn on screen. tabindex="-1" keeps it out
+    of the Tab order, so keyboard focus never lands on something invisible. It points to the plain-text version of
+    the site and carries no content of its own.
+  {% endcomment %}
+  <a class="sr-only" tabindex="-1" href="{{ '/llms.txt' | relative_url }}">
+    Plain-text version of this site: full research summary, contribution to each paper, and PhD research questions (llms.txt)
+  </a>
   <header class="post-header">
     <h1 class="post-title">
       {% if site.title == 'blank' %}

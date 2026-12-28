@@ -4,9 +4,21 @@ sitemap: false
 ---
 # Yuze Zhu (朱昱泽)
 
-> Fourth-year undergraduate student at the School of Artificial Intelligence, University of Chinese Academy of Sciences (UCAS), and visiting student at UC Berkeley, working at Berkeley AI Research (BAIR) with Trevor Darrell and Roei Herzig. Studies how robots represent the physical world and their own actions, through both architectural design and analysis of what models compute internally. Seeking a PhD position starting in Fall 2027.
+> Robot learning researcher at Berkeley AI Research (BAIR), advised by Trevor Darrell and Roei Herzig, and fourth-year undergraduate at the School of Artificial Intelligence, University of Chinese Academy of Sciences (UCAS). Studies how robots represent the physical world and their own actions, through both architectural design and analysis of what models compute internally. Applying for PhD programs that start in Fall 2027.
 
-This is a plain-text summary of {{ site.url }} for readers and tools that prefer text to HTML.
+This is the plain-text version of {{ site.url }}. It holds the same record as the homepage and the CV, with the research summary, the contribution to each paper and the PhD research questions written out in full.
+
+## At a glance
+
+- Seeking: a PhD position starting in Fall 2027, in robot learning. Focus: physical representations for manipulation, world-action and vision-language-action models, and mechanistic analysis of robot policies.
+- HeadLight (first author and project lead, at BAIR with Trevor Darrell and Roei Herzig): identified two functionally specialized families of attention heads in world-action models and showed that manipulation depends on them causally. Zeroing 48 of the 720 video attention heads drops task success from 57.89% to 0.94%. Fine-tuning only the two families, 1.1% of the parameters, outperforms full fine-tuning and LoRA on two model architectures and on a real Franka arm, where success on unseen tasks rises from 48.75% under full fine-tuning to 68.75%.
+- BridgeVLA++ (co-first author and co-lead, under review at IEEE TPAMI): designed and implemented the spatio-temporal memory architecture and ran all BridgeVLA++ experiments, in simulation and on real robots. State of the art on five simulation benchmarks, including 96.0% on RMBench, where the previous best was 83.0%.
+- SC²-WM (ICML 2026): proposed the core idea, using the observation that arrives right after each action as a self-supervision signal to adapt a world model during deployment, and designed the adaptation mechanism.
+- Pace: four papers in the 18 months since starting research in July 2025, at the end of the second undergraduate year.
+- Range: mechanistic analysis of pretrained models, architecture design, large simulation benchmarks, and real-robot experiments on Franka and DOBOT arms.
+- Open source: code is public for HeadLight, BridgeVLA++ and SC²-WM.
+- Invited talk: "Spatial Intelligence for Robot Learning", Saturday Robotics Reading Club #42, December 2026.
+- Academic record: GPA 3.87/4.00. UCAS Scholarship and Outstanding Student in each of the three completed years.
 
 ## Research focus
 
@@ -14,13 +26,44 @@ Today's robots still struggle to do three things at once: generalize across unfa
 
 ## Research so far
 
-Three projects approach the problem from two sides, architectural design and internal model analysis. Each one led to the next.
+Three projects approach the problem from two sides, architectural design and internal model analysis. They form one line of work: each project ended on a question that the next one took up.
 
-1. Adapting world-model representations (SC²-WM, ICML 2026). The starting point was how internal world-model representations guide action in vision-language navigation. Frozen world models often lack fine-grained local layout information, so imagined rollouts drift and mislead planning in unseen environments. Earlier test-time adaptation methods relied on indirect proxies such as prediction confidence and overlooked a natural self-supervision signal: the real observations received immediately after taking an action. SC²-WM uses these post-action observations as direct feedback to keep updating the world model during deployment, which mitigates rollout drift and improves navigation in unseen environments. Role: second author; designed the online adaptation mechanism and led the experimental implementation and the evaluation on R2R-CE and RxR-CE.
+### 1. Adapting world-model representations: SC²-WM (ICML 2026)
 
-2. Enriching physical representations with memory (BridgeVLA++, under review at IEEE TPAMI). Fine-grained manipulation places far stricter demands on physical representations than navigation does: the arm and gripper frequently occlude key geometry, and the next action often depends on interaction history. BridgeVLA generalizes well through 3D input-output alignment, but it relies on the current observation alone. BridgeVLA++ adds two memory modules to BridgeVLA's coarse-to-fine action prediction. At the coarse stage, temporal memory tracks task progress to condition the next action. At the fine stage, spatial memory integrates earlier 3D observations into the spatial representation to pinpoint where to act under occlusion. Feature caching and lightweight attention keep inference overhead low. BridgeVLA++ reaches 99.7% on MemoryBench and 96.0% on RMBench (prior best on RMBench: 83.0%), while preserving BridgeVLA's generalization. Role: co-first author; co-led the project, designed the two memory modules, and led the simulation and real-robot evaluation.
+The starting point was how internal world-model representations guide action in vision-language navigation. Frozen world models often lack fine-grained local layout information, so imagined rollouts drift and mislead planning in unseen environments. Earlier test-time adaptation methods relied on indirect proxies such as prediction confidence and overlooked a natural self-supervision signal: the real observations received immediately after taking an action. SC²-WM uses these post-action observations as direct feedback to keep updating the world model during deployment, which mitigates rollout drift and improves navigation in unseen environments on R2R-CE and RxR-CE.
 
-3. Uncovering action-relevant mechanisms in world-action models (HeadLight, arXiv 2026). Building memory modules onto a pretrained backbone raised a deeper question: what physical information do such backbones already represent internally, and how does it govern action? This is the work at BAIR with Trevor Darrell and Roei Herzig. World-action models (WAMs) are pretrained on large-scale multimodal robotics data with general prediction objectives, so standard fine-tuning often spends capacity on pixel-level appearance and texture rather than on the interaction and motion cues that matter for manipulation. Training-free probing located representations of where to interact next and how the robot and nearby objects move, but also showed that decodability does not imply the ability to steer model behavior. That shifted the focus from what a model encodes to how it causally uses the information. Analysis of attention patterns, validated by causal ablations, identified two specialized families of attention heads: Next-Interaction Heads and Motion Heads. HeadLight fine-tunes only these heads, so adaptation concentrates on action-relevant interaction and motion rather than visual appearance. Updating 1.1% of the parameters, it reaches 62.28% success on RoboTwin tasks unseen during fine-tuning, compared with 57.89% for full fine-tuning and 58.66% for LoRA. Role: first author; led the project.
+Contribution: proposed the core idea of using post-action observations as the self-supervision signal for online world-model adaptation, designed the online adaptation mechanism, and ran the majority of the experiments.
+
+### 2. Enriching physical representations with memory: BridgeVLA++ (under review at IEEE TPAMI)
+
+Fine-grained manipulation places far stricter demands on physical representations than navigation does: the arm and gripper frequently occlude key geometry, and the next action often depends on interaction history. A 3D vision-language-action model that sees only the current observation has no access to past interactions or to geometry that was visible earlier. BridgeVLA++ gives such a model a unified spatio-temporal memory, built into the coarse-to-fine action prediction of the BridgeVLA backbone. At the coarse stage, temporal memory tracks task progress to condition the next action. At the fine stage, spatial memory integrates earlier 3D observations into the spatial representation to pinpoint where to act under occlusion. Feature caching and lightweight attention keep inference overhead low.
+
+Results:
+
+- State of the art on five simulation benchmarks: RLBench, COLOSSEUM, GemBench, RMBench and MemoryBench.
+- RMBench, a bimanual memory benchmark: 96.0%, where the previous best was 83.0%. Without the temporal memory the same model scores 21.3%.
+- MemoryBench: 99.7%.
+- Real robot (DOBOT CR5A), memory-dependent tasks: 93.3%, where the memory-augmented baseline SAM2Act+ reaches 30.0%.
+- The memory is added without losing the data efficiency and generalization of the backbone.
+
+Contribution: co-first author and co-lead. Designed and implemented the spatio-temporal memory architecture, both the temporal and the spatial memory module, and ran all BridgeVLA++ experiments: the five simulation benchmarks and the real-robot evaluation.
+
+### 3. Uncovering action-relevant mechanisms in world-action models: HeadLight (arXiv 2026, under review)
+
+Building memory modules onto a pretrained backbone raised a deeper question: beyond augmenting pretrained backbones from the outside, what physical information do they already represent internally, and how does it actually govern action? This is the work at BAIR with Trevor Darrell and Roei Herzig.
+
+World-action models (WAMs) are pretrained on large-scale multimodal robotics data with general prediction objectives, so standard fine-tuning often spends capacity on pixel-level appearance and texture rather than on the interaction and motion cues that matter for manipulation. Training-free probing located representations of where to interact next and how the robot and nearby objects move, but also showed that decodability does not imply the ability to steer model behavior. That shifted the focus from what a model encodes to how it causally uses the information. Analysis of attention patterns, validated by causal ablations, identified two specialized families of attention heads: Next-Interaction Heads, which localize the upcoming grasp and release targets, and Motion Heads, which track movement across frames.
+
+Evidence that the two families are causal:
+
+- Zeroing the 48 Motion Heads, out of 720 video attention heads, drops manipulation success from 57.89% to 0.94%.
+- Zeroing the 24 Next-Interaction Heads drops it to 40.61%.
+- Both drops are far larger than for the same number of random heads, and the two failure modes differ: grasps that miss the target without Next-Interaction Heads, stalled execution without Motion Heads.
+- The same two families are found again in four other public world-action models (Fast-WAM, Motus, OpenWAM-α, Cosmos3-Edge), where ablating them again hurts more than ablating random heads.
+
+HeadLight fine-tunes only these two families, 1.1% of the parameters, so adaptation concentrates on action-relevant interaction and motion rather than visual appearance. It outperforms full fine-tuning and LoRA on tasks unseen during fine-tuning, on two WAM architectures (Zero-WAM and LingBot-VA) in simulation and on a real Franka Panda arm. On the real arm, success on unseen tasks rises from 48.75% under full fine-tuning to 68.75% on Zero-WAM, and from 50.00% to 72.50% on LingBot-VA.
+
+Contribution: first author and project lead. Ran the probing study, identified the two head families and validated them with causal ablations, led the development of the HeadLight method, and coordinated the collaborators.
 
 ## Research questions for the PhD
 
@@ -28,12 +71,14 @@ Three projects approach the problem from two sides, architectural design and int
 2. Structuring physical knowledge. Humans draw on intuitive knowledge of geometry, dynamics, and physical interactions to act in unfamiliar environments. The question is how similar physical priors can complement or guide the implicit knowledge acquired from data, for more compositional and generalizable robot behavior.
 3. Bridging intuition and reasoning. Physical intuition enables fast and precise execution, while reasoning enables flexible planning and adaptation. The question is how representations at different levels of spatial and temporal abstraction can bridge the two, so that robots reason about the physical consequences of their actions while keeping the fluency and responsiveness that real-world interaction needs.
 
+Keywords: robot learning, robotic manipulation, embodied AI, physical representations, physical intuition, spatial intelligence, world-action models, vision-language-action models, world models, 3D manipulation, memory, mechanistic interpretability, parameter-efficient adaptation, test-time adaptation, vision-language navigation.
+
 ## Publications
 
-- Targeted Adaptation of World-Action Models via Interaction and Motion Heads (HeadLight). Yuze Zhu, Jacky Li, Yusen Luo, Ken Jiankun Zheng, Chancharik Mitra, Trevor Darrell, Roei Herzig. arXiv:2611.33963, 2026. First author. Paper: https://arxiv.org/abs/2611.33963 Project page: https://headlight-wam.github.io/ Code: https://github.com/sunrise-yuze/HeadLight
-- BridgeVLA++: A Data-Efficient, Generalizable, and Memory-Augmented Vision-Language-Action Framework for 3D Manipulation. Peiyan Li*, Yuze Zhu*, Yixiang Chen, Qisen Ma, Yuan Xu, Jiabing Yang, He Guan, Yan Huang, Hongtao Wu, Xiao Ma, Tao Kong, Liang Wang, Tieniu Tan (* equal contribution). arXiv:2608.05042, 2026; under review at IEEE TPAMI. Co-first author. Paper: https://arxiv.org/abs/2608.05042 Project page: https://bridgevla-plus.github.io/ Code: https://github.com/BridgeVLA/BridgeVLA
-- M3D-VLA: A Memory-Augmented 3D Vision-Language-Action Model for History-Aware Manipulation. Yide Guan, Yuze Zhu, Peiyan Li, Jing Liu, Nianfeng Liu, Yan Huang. AAAI 2027. Second author.
-- SC²-WM: A Self-Correcting World Model with Closed-Loop Feedback for Vision-and-Language Navigation in Continuous Environments. Xuan Yao, Yuze Zhu, Junyu Gao, Zongmeng Wang, Changsheng Xu. ICML 2026. Second author. Paper: https://arxiv.org/abs/2608.07548 Code: https://github.com/sunrise-yuze/SC2_WM
+- Targeted Adaptation of World-Action Models via Interaction and Motion Heads (HeadLight). Yuze Zhu, Jacky Li, Yusen Luo, Ken Jiankun Zheng, Chancharik Mitra, Trevor Darrell, Roei Herzig. arXiv:2611.33963, 2026; under review. First author and project lead. Paper: https://arxiv.org/abs/2611.33963 Project page: https://headlight-wam.github.io/ Code: https://github.com/sunrise-yuze/HeadLight
+- BridgeVLA++: A Data-Efficient, Generalizable, and Memory-Augmented Vision-Language-Action Framework for 3D Manipulation. Peiyan Li*, Yuze Zhu*, Yixiang Chen, Qisen Ma, Yuan Xu, Jiabing Yang, He Guan, Yan Huang, Hongtao Wu, Xiao Ma, Tao Kong, Liang Wang, Tieniu Tan (* equal contribution). arXiv:2608.05042, 2026; under review at IEEE TPAMI. Co-first author and co-lead: memory architecture and all BridgeVLA++ experiments. Paper: https://arxiv.org/abs/2608.05042 Project page: https://bridgevla-plus.github.io/ Code: https://github.com/BridgeVLA/BridgeVLA
+- SC²-WM: A Self-Correcting World Model with Closed-Loop Feedback for Vision-and-Language Navigation in Continuous Environments. Xuan Yao, Yuze Zhu, Junyu Gao, Zongmeng Wang, Changsheng Xu. ICML 2026. Proposed the core idea and designed the online adaptation mechanism. Paper: https://arxiv.org/abs/2608.07548 Code: https://github.com/sunrise-yuze/SC2_WM
+- M3D-VLA: A Memory-Augmented 3D Vision-Language-Action Model for History-Aware Manipulation. Yide Guan, Yuze Zhu, Peiyan Li, Jing Liu, Nianfeng Liu, Yan Huang. AAAI 2027. Keeps the memory of past operations in the same 3D space as the scene. Contributed to the design of the memory architecture and to the real-robot validation.
 
 ## Talks
 
@@ -41,18 +86,27 @@ Three projects approach the problem from two sides, architectural design and int
 
 ## Experience
 
-- Aug 2026 to present: Visiting Undergraduate Researcher, Berkeley AI Research (BAIR), UC Berkeley, Berkeley, California. Advised by Trevor Darrell and Roei Herzig.
-- Mar 2026 to Aug 2026: Research Intern, FiveAges (embodied AI startup) and CASIA, Beijing. Advised by Yan Huang and Liang Wang.
-- Jul 2025 to Jan 2026: Research Intern, State Key Laboratory of Multimodal AI Systems, CASIA, Beijing. Advised by Junyu Gao and Changsheng Xu.
+- Aug 2026 to present: Berkeley AI Research (BAIR), UC Berkeley. Visiting undergraduate researcher, advised by Trevor Darrell and Roei Herzig. First-author project: HeadLight. The work with the group is continuing.
+- 2025 to 2026: Institute of Automation, Chinese Academy of Sciences (CASIA), Beijing. Research intern in two groups:
+  - Mar 2026 to Aug 2026: with Yan Huang and Liang Wang, jointly with the embodied AI startup FiveAges. BridgeVLA++ and M3D-VLA.
+  - Jul 2025 to Jan 2026: State Key Laboratory of Multimodal AI Systems, with Junyu Gao and Changsheng Xu. SC²-WM.
+
+Robot platforms: Franka Research 3, DOBOT CR5A.
 
 ## Education
 
-- Visiting Student, Computer Science, University of California, Berkeley. Aug 2026 to present.
-- Undergraduate, School of Artificial Intelligence, University of Chinese Academy of Sciences (UCAS). Sep 2023 to Jul 2027 (expected).
+- B.Eng. in Artificial Intelligence, School of Artificial Intelligence, University of Chinese Academy of Sciences (UCAS). Sep 2023 to Jul 2027 (expected). GPA 3.87/4.00.
+- Visiting Student, Computer Science, University of California, Berkeley. Fall 2026.
+- High school: Hangzhou No.2 High School, Binjiang Campus (浙江省杭州第二中学滨江校区), Hangzhou, Zhejiang, China.
+
+## Honors
+
+- UCAS Scholarship, University of Chinese Academy of Sciences: 2023–24, 2024–25, 2025–26.
+- Outstanding Student, University of Chinese Academy of Sciences: 2023–24, 2024–25, 2025–26.
 
 ## News
 {% assign news = site.news | reverse -%}
-{% for item in news %}
+{% for item in news limit: 5 %}
 - {{ item.date | date: '%Y-%m-%d' }}: {{ item.content | strip_html | strip_newlines | strip }}
 {%- endfor %}
 
@@ -61,6 +115,8 @@ Three projects approach the problem from two sides, architectural design and int
 - Homepage: {{ site.url }}/
 - Publications: {{ site.url }}/publications/
 - CV (PDF): {{ site.url }}/assets/pdf/Yuze_Zhu_CV.pdf
+- HeadLight project page: https://headlight-wam.github.io/
+- BridgeVLA++ project page: https://bridgevla-plus.github.io/
 - Google Scholar: https://scholar.google.com/citations?user=xCZdP8wAAAAJ
 - GitHub: https://github.com/sunrise-yuze
 - Email: yuzezhu141@gmail.com
