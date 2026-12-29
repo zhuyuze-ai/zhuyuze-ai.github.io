@@ -476,6 +476,12 @@ html:not([data-post-lang]) .blog-post .blog-post-body.l-zh {
     }
   }
 
+  /* Emphasis carried over from the original post: semibold, not heavy */
+  strong {
+    font-weight: 600;
+    color: var(--global-text-color);
+  }
+
   a.post-cite {
     padding: 0 0.08em;
     font-size: 0.86em;
