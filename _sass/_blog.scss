@@ -165,3 +165,409 @@
     }
   }
 }
+
+/*******************************************************************************
+ * Blog index (/blog/) and post reading view (layout: blog-post)
+ *   - index: a quiet list in the same family as the home page news list
+ *   - post: one centred reading column, sized for long-form text in both
+ *     English and Chinese; every colour comes from the theme variables
+ ******************************************************************************/
+
+/* Language halves of a bilingual post. The inline script in blog-post.liquid
+   sets data-post-lang on <html>; without JavaScript the attribute is absent,
+   so the page shows the English labels and both texts, one after the other. */
+.l-en,
+.l-zh {
+  color: inherit;
+}
+
+html[data-post-lang="en"] .blog-post .l-zh,
+html[data-post-lang="zh"] .blog-post .l-en,
+html:not([data-post-lang]) .blog-post .l-zh,
+html:not([data-post-lang]) .blog-post .lang-switch {
+  display: none;
+}
+
+html:not([data-post-lang]) .blog-post .blog-post-body.l-zh {
+  display: block;
+  margin-top: 2.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--global-divider-color);
+}
+
+/* ---------------------------------------------------------------------------
+ * Index
+ * ------------------------------------------------------------------------- */
+.blog-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--global-divider-color);
+}
+
+.blog-entry {
+  display: grid;
+  grid-template-columns: 7.2rem 1fr;
+  column-gap: 1.1rem;
+  align-items: baseline;
+  padding: 1.6rem 0.15rem 1.7rem;
+  border-bottom: 1px solid var(--global-divider-color);
+}
+
+.blog-entry-date {
+  font-family: var(--global-font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--global-text-color-light);
+  white-space: nowrap;
+}
+
+.blog-entry-main {
+  min-width: 0;
+}
+
+.blog-entry-title {
+  margin: 0;
+  font-size: 1.32rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.blog-entry-title-zh {
+  margin: 0.3rem 0 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--global-text-color-light);
+}
+
+.blog-entry-title a,
+.blog-entry-title-zh a {
+  color: inherit;
+
+  &:hover {
+    color: var(--global-theme-color);
+    text-decoration: none;
+  }
+}
+
+.blog-entry-summary {
+  margin: 0.7rem 0 0;
+  max-width: 40rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--global-text-color-light);
+}
+
+.blog-feed {
+  margin: 1.4rem 0 0;
+  text-align: right;
+  font-family: var(--global-font-mono);
+  font-size: 0.8rem;
+
+  a {
+    color: var(--global-text-color-light);
+
+    &:hover {
+      color: var(--global-theme-color);
+      text-decoration: none;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .blog-entry {
+    grid-template-columns: 1fr;
+    row-gap: 0.45rem;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Post: header
+ * ------------------------------------------------------------------------- */
+.blog-post {
+  max-width: 44rem;
+  margin: 0 auto;
+}
+
+.blog-back {
+  display: inline-block;
+  font-family: var(--global-font-mono);
+  font-size: 0.8rem;
+  color: var(--global-text-color-light);
+
+  span {
+    display: inline-block;
+    transition: transform 0.3s var(--global-ease-spring);
+  }
+
+  &:hover {
+    color: var(--global-theme-color);
+    text-decoration: none;
+
+    span:first-child {
+      transform: translateX(-3px);
+    }
+  }
+}
+
+.blog-post .post-header {
+  margin: 1.5rem 0 2.3rem;
+}
+
+.blog-post .post-title {
+  margin: 0 0 1.3rem;
+  font-size: clamp(1.85rem, 5.2vw, 2.55rem);
+  font-weight: 650;
+  letter-spacing: -0.032em;
+  line-height: 1.14;
+  text-wrap: balance;
+
+  .l-zh {
+    letter-spacing: 0;
+    line-height: 1.3;
+  }
+}
+
+.blog-post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem 1rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--global-divider-color);
+}
+
+.blog-post-byline {
+  margin: 0;
+  font-family: var(--global-font-mono);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--global-text-color-light);
+
+  /* Chinese labels read better in the text face than in the mono fallback */
+  .l-zh {
+    font-family: var(--global-font-sans);
+    font-size: 0.84rem;
+    letter-spacing: 0.02em;
+  }
+
+  .blog-sep {
+    margin: 0 0.45rem;
+    color: inherit;
+  }
+
+  .blog-arrow {
+    display: inline-block;
+    color: inherit;
+    transition: transform 0.3s var(--global-ease-spring);
+  }
+
+  a {
+    color: inherit;
+
+    &:hover {
+      color: var(--global-theme-color);
+      text-decoration: none;
+
+      .blog-arrow {
+        transform: translate(2px, -2px);
+      }
+    }
+  }
+}
+
+/* Language switch: a two-part pill, filled on the active side */
+.lang-switch {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 999px;
+  background: var(--global-card-bg-color);
+
+  button {
+    padding: 0.22rem 0.78rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--global-text-color-light);
+    font-family: var(--global-font-sans);
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.5;
+    cursor: pointer;
+    transition:
+      color 0.25s var(--global-ease-out),
+      background-color 0.25s var(--global-ease-out);
+
+    &:hover {
+      color: var(--global-text-color);
+    }
+
+    &[aria-pressed="true"] {
+      background: var(--global-text-color);
+      color: var(--global-bg-color);
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Post: text
+ * ------------------------------------------------------------------------- */
+.blog-post-body {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+
+  p {
+    margin: 0 0 1.3em;
+  }
+
+  /* The opening paragraph states the claim: set it as a lede */
+  > p:first-of-type {
+    font-size: 1.24rem;
+    font-weight: 500;
+    line-height: 1.62;
+    letter-spacing: -0.008em;
+  }
+
+  > *:last-child {
+    margin-bottom: 0;
+  }
+
+  h2,
+  h3 {
+    margin: 2.3em 0 0.8em;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+  }
+
+  h3 {
+    font-size: 1.15rem;
+  }
+
+  ul,
+  ol {
+    margin: 0 0 1.3em;
+    padding-left: 1.4em;
+  }
+
+  li {
+    margin-bottom: 0.35em;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--global-radius-tile);
+  }
+
+  a {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--global-theme-color) 38%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+
+    &:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  a.post-cite {
+    padding: 0 0.08em;
+    font-size: 0.86em;
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+/* Chinese sets looser: full-width glyphs need more room between lines */
+.blog-post-body.l-zh {
+  line-height: 1.95;
+
+  > p:first-of-type {
+    line-height: 1.75;
+    letter-spacing: 0;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Post: references and footer
+ * ------------------------------------------------------------------------- */
+.blog-refs {
+  margin-top: 3.2rem;
+  padding-top: 1.7rem;
+  border-top: 1px solid var(--global-divider-color);
+
+  h2 {
+    margin: 0 0 1.1rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 2.1rem 1fr;
+    align-items: baseline;
+    margin: 0 -0.6rem 0.35rem;
+    padding: 0.45rem 0.6rem;
+    border-radius: var(--global-radius-tile);
+    font-size: 0.9rem;
+    line-height: 1.65;
+    scroll-margin-top: 5.5rem;
+    transition: background-color 0.4s var(--global-ease-out);
+
+    /* The entry a citation in the text just jumped to */
+    &:target {
+      background: var(--global-accent-soft);
+    }
+  }
+
+  .blog-ref-num {
+    font-family: var(--global-font-mono);
+    font-size: 0.78rem;
+    color: var(--global-text-color-light);
+  }
+
+  .blog-ref-text {
+    color: var(--global-text-color-light);
+
+    a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-color: var(--global-divider-color);
+      text-underline-offset: 3px;
+
+      &:hover {
+        color: var(--global-theme-color);
+        text-decoration-color: currentColor;
+      }
+    }
+  }
+
+  .blog-ref-title {
+    font-style: normal;
+    font-weight: 500;
+    color: var(--global-text-color);
+  }
+}
+
+.blog-post-footer {
+  margin-top: 2.6rem;
+  padding-top: 1.3rem;
+  border-top: 1px solid var(--global-divider-color);
+}

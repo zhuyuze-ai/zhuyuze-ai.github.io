@@ -1,0 +1,31 @@
+{% comment %}
+  Blog index: one row per post, newest first. A post with `title_zh` also lists its Chinese title, which opens the
+  post with the Chinese version showing.
+{% endcomment %}
+{% if site.posts.size > 0 %}
+  <ul class="blog-list">
+    {% for post in site.posts %}
+      <li class="blog-entry">
+        <time class="blog-entry-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %d, %Y' }}</time>
+        <div class="blog-entry-main">
+          <h2 class="blog-entry-title">
+            <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          </h2>
+          {% if post.title_zh %}
+            <p class="blog-entry-title-zh" lang="zh-Hans">
+              <a href="{{ post.url | relative_url }}?lang=zh" hreflang="zh-Hans">{{ post.title_zh }}</a>
+            </p>
+          {% endif %}
+          {% if post.description %}
+            <p class="blog-entry-summary">{{ post.description }}</p>
+          {% endif %}
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+  <p class="blog-feed">
+    <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a>
+  </p>
+{% else %}
+  <p>No posts yet.</p>
+{% endif %}

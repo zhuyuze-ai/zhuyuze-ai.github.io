@@ -1,0 +1,182 @@
+---
+layout: default
+---
+{% comment %}
+  Blog post reading view (posts in _posts/ with `layout: blog-post`).
+
+  Two languages in one post: write the English text, then a line that holds only the marker split on below, then the
+  Chinese text, and give the Chinese title as `title_zh`. English is shown first; the switch, or `?lang=zh` in the
+  URL, shows the Chinese version. Without JavaScript the two versions are shown one after the other.
+
+  References: list them under `references` in the front matter (authors, title, url, year, and `arxiv` or `venue`).
+  A bare [1], [2], ... in the text becomes a link to the matching entry.
+{% endcomment %}
+{% assign body_parts = content | split: '<!-- zh -->' %}
+{% assign body_en = body_parts | first %}
+{% assign body_zh = '' %}
+{% assign bilingual = false %}
+{% if body_parts.size > 1 %}
+  {% assign body_zh = body_parts | last %}
+  {% assign bilingual = true %}
+{% endif %}
+
+{% for ref in page.references %}
+  {% capture cite_mark %}[{{ forloop.index }}]{% endcapture %}
+  {% capture cite_link %}<a class="post-cite" href="#ref-{{ forloop.index }}">[{{ forloop.index }}]</a>{% endcapture %}
+  {% assign body_en = body_en | replace: cite_mark, cite_link %}
+  {% assign body_zh = body_zh | replace: cite_mark, cite_link %}
+{% endfor %}
+
+<div class="post blog-post">
+  <a class="blog-back" href="{{ '/blog/' | relative_url }}"><span aria-hidden="true">&larr;</span> blog</a>
+
+  <header class="post-header">
+    <h1 class="post-title">
+      {% if bilingual and page.title_zh %}
+        <span class="l-en" lang="en">{{ page.title }}</span>
+        <span class="l-zh" lang="zh-Hans">{{ page.title_zh }}</span>
+      {% else %}
+        {{ page.title }}
+      {% endif %}
+    </h1>
+
+    <div class="blog-post-meta">
+      <p class="blog-post-byline">
+        <time datetime="{{ page.date | date_to_xmlschema }}">
+          <span class="l-en">{{ page.date | date: '%b %d, %Y' }}</span>
+          {% if bilingual %}
+            <span class="l-zh" lang="zh-Hans">{{ page.date | date: '%Y 年 %-m 月 %-d 日' }}</span>
+          {% endif %}
+        </time>
+        {% if page.x_url %}
+          <span class="blog-sep" aria-hidden="true">&middot;</span>
+          <a href="{{ page.x_url }}" target="_blank" rel="noopener">
+            <span class="l-en">Originally posted on X</span>
+            {% if bilingual %}
+              <span class="l-zh" lang="zh-Hans">首发于 X</span>
+            {% endif %}
+            <span class="blog-arrow" aria-hidden="true">&#8599;</span>
+          </a>
+        {% endif %}
+      </p>
+
+      {% if bilingual %}
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-set-lang="en" aria-pressed="true" lang="en">EN</button>
+          <button type="button" data-set-lang="zh" aria-pressed="false" lang="zh-Hans">中文</button>
+        </div>
+      {% endif %}
+    </div>
+  </header>
+
+  {% if bilingual %}
+    <script>
+      // Language switch. Runs before the text below is drawn, so a reader who
+      // opens a ?lang=zh link never sees the English version flash first.
+      (function () {
+        var root = document.documentElement;
+        var buttons = document.querySelectorAll('.lang-switch button');
+        var titleEn = document.querySelector('.blog-post .post-title .l-en');
+        var titleZh = document.querySelector('.blog-post .post-title .l-zh');
+        var pageTitle = document.title;
+
+        function show(lang) {
+          root.setAttribute('data-post-lang', lang);
+          for (var i = 0; i < buttons.length; i++) {
+            buttons[i].setAttribute('aria-pressed', buttons[i].getAttribute('data-set-lang') === lang ? 'true' : 'false');
+          }
+          if (titleEn && titleZh) {
+            var en = titleEn.textContent.trim();
+            document.title = lang === 'zh' ? pageTitle.replace(en, titleZh.textContent.trim()) : pageTitle;
+          }
+        }
+
+        var asked = new URLSearchParams(window.location.search).get('lang') || '';
+        show(/^(zh|cn)/i.test(asked) ? 'zh' : 'en');
+
+        for (var i = 0; i < buttons.length; i++) {
+          buttons[i].addEventListener('click', function (event) {
+            var lang = event.currentTarget.getAttribute('data-set-lang');
+            show(lang);
+            var url = new URL(window.location.href);
+            if (lang === 'zh') {
+              url.searchParams.set('lang', 'zh');
+            } else {
+              url.searchParams.delete('lang');
+            }
+            window.history.replaceState(null, '', url);
+          });
+        }
+      })();
+    </script>
+  {% endif %}
+
+  <article class="post-content" id="markdown-content">
+    <div class="blog-post-body l-en" lang="{{ page.lang | default: 'en' }}">{{ body_en }}</div>
+    {% if bilingual %}
+      <div class="blog-post-body l-zh" lang="zh-Hans">{{ body_zh }}</div>
+    {% endif %}
+  </article>
+
+  {% if page.references %}
+    <section class="blog-refs" aria-labelledby="references">
+      <h2 id="references">
+        <span class="l-en">References</span>
+        {% if bilingual %}
+          <span class="l-zh" lang="zh-Hans">参考文献</span>
+        {% endif %}
+      </h2>
+      <ol>
+        {% for ref in page.references %}
+          {% comment %} Where it appeared: "arXiv preprint arXiv:ID, year." or "venue, year." {% endcomment %}
+          {% capture ref_source %}
+            {% if ref.arxiv %}
+              arXiv preprint <a href="https://arxiv.org/abs/{{ ref.arxiv }}" target="_blank" rel="noopener">arXiv:{{ ref.arxiv }}</a>
+            {% else %}
+              {{ ref.venue }}
+            {% endif %}
+          {% endcapture %}
+          {% assign ref_source = ref_source | strip %}
+          {% assign ref_year = ref.year | append: '' %}
+          {% if ref_source != '' and ref_year != '' %}
+            {% assign ref_source = ref_source | append: ', ' | append: ref_year | append: '.' %}
+          {% elsif ref_source != '' %}
+            {% assign ref_source = ref_source | append: '.' %}
+          {% elsif ref_year != '' %}
+            {% assign ref_source = ref_year | append: '.' %}
+          {% endif %}
+          {% capture ref_title %}
+            {% if ref.url %}
+              <a href="{{ ref.url }}" target="_blank" rel="noopener">{{ ref.title }}</a>
+            {% else %}
+              {{ ref.title }}
+            {% endif %}
+          {% endcapture %}
+          {% assign ref_title = ref_title | strip | append: '.' %}
+          <li id="ref-{{ forloop.index }}">
+            <span class="blog-ref-num">[{{ forloop.index }}]</span>
+            <span class="blog-ref-text">
+              {{ ref.authors | append: '.' }}
+              <cite class="blog-ref-title">{{ ref_title }}</cite>
+              {{ ref_source }}
+            </span>
+          </li>
+        {% endfor %}
+      </ol>
+    </section>
+  {% endif %}
+
+  <footer class="blog-post-footer">
+    <a class="blog-back" href="{{ '/blog/' | relative_url }}">
+      <span aria-hidden="true">&larr;</span>
+      <span class="l-en">All posts</span>
+      {% if bilingual %}
+        <span class="l-zh" lang="zh-Hans">全部文章</span>
+      {% endif %}
+    </a>
+  </footer>
+
+  {% if site.giscus and page.giscus_comments %}
+    {% include giscus.liquid %}
+  {% endif %}
+</div>

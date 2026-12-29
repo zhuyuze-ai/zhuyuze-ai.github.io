@@ -76,6 +76,8 @@
 {% endif %}
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url | bust_css_cache }}">
 <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
+<!-- Blog feed (Atom), so feed readers can find it from any page -->
+<link rel="alternate" type="application/atom+xml" href="{{ '/feed.xml' | absolute_url }}" title="{{ site.title }} · blog">
 
 {% if site.enable_darkmode %}
   <!-- Dark Mode -->
