@@ -9,14 +9,32 @@ ninja.data = [{
     handler: () => {
       window.location.href = "/";
     },
-  },{id: "nav-photography",
+  },{id: "nav-blog",
+          title: "blog",
+          description: "Notes on robot learning and embodied AI, in English and Chinese.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "nav-photography",
           title: "photography",
           description: "Portraits and landscapes, mostly from Beijing and Hangzhou.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/photography/";
           },
-        },{id: "news-setting-up-my-personal-site-as-a-new-beginning-looking-forward-to-the-future-with-great-anticipation",
+        },{id: "post-are-robot-use-agents-just-teleoperators",
+        
+          title: "Are Robot-Use Agents Just Teleoperators?",
+        
+        description: "No matter how powerful LLMs become, the ceiling for Robot-Use Agents (RUAs) may still be human-level teleoperation.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/robot-use-agents-teleoperators/";
+          
+        },
+      },{id: "news-setting-up-my-personal-site-as-a-new-beginning-looking-forward-to-the-future-with-great-anticipation",
           title: 'Setting up my personal site as a new beginning. Looking forward to the...',
           description: "",
           section: "News",},{id: "news-started-my-internship-at-fiveages-中科第五纪-as-an-embodied-ai-research-intern",
