@@ -102,7 +102,7 @@ Robot platforms: Franka Research 3, DOBOT CR5A.
 
 ## News
 
-- 2026-12-19: Gave an invited talk, “Spatial Intelligence for Robot Learning”, at Saturday Robotics #42, presenting BridgeVLA++ and HeadLight alongside Haoquan Fang.
+- 2026-12-19: Gave an invited talk, “Spatial Intelligence for Robot Learning”, at Saturday Robotics #42, presenting BridgeVLA++ and HeadLight.
 - 2026-12-01: 🎉 One paper has been accepted by AAAI 2027!
 - 2026-08-20: Started as a visiting student in Computer Science at the University of California, Berkeley.
 - 2026-05-01: Our paper “SC²-WM: A Self-Correcting World Model with Closed-Loop Feedback for Vision-and-Language Navigation in Continuous Environments” has been accepted by ICML 2026!

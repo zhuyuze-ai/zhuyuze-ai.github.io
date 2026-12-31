@@ -49,7 +49,7 @@ ninja.data = [{
           section: "News",},{id: "news-one-paper-has-been-accepted-by-aaai-2027",
           title: '🎉 One paper has been accepted by AAAI 2027!',
           description: "",
-          section: "News",},{id: "news-gave-an-invited-talk-spatial-intelligence-for-robot-learning-at-saturday-robotics-42-presenting-bridgevla-and-headlight-alongside-haoquan-fang",
+          section: "News",},{id: "news-gave-an-invited-talk-spatial-intelligence-for-robot-learning-at-saturday-robotics-42-presenting-bridgevla-and-headlight",
           title: 'Gave an invited talk, “Spatial Intelligence for Robot Learning”, at Saturday Robotics #42,...',
           description: "",
           section: "News",},{
